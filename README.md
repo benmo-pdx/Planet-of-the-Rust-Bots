@@ -38,7 +38,7 @@ As many of these options can be passed to program using the command `Cargo run -
 A screenshot showing the simulation in an early stage.  
 ![Early_Sim](./early_sim.png)  
   
-A screenshot showing the simulation in an early stage.  
+A screenshot showing the simulation in a late stage.  
 ![Late_Sim](./late_sim.png)  
   
 Rust-Bots, represented by an `I` begin to turn red as the approach the end of their lifetimes, turning into an `X` when they die. Resource nodes, represented by an `o`, turn paler as resources are consumed, turning into a `-` when no more resources are contained in them.  
