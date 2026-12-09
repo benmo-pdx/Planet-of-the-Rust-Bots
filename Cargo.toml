@@ -1,0 +1,9 @@
+[package]
+name = "rustbots"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+rand = "0.10.4"
+ctrlc = "3.5.4"
+colored = "3.1.1"
