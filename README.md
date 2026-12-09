@@ -34,6 +34,15 @@ The help menu with this info can also be displayed:
 ```  
 As many of these options can be passed to program using the command `Cargo run -- [OPTION] [VALUE]...`  
   
+## Runtime Examples
+A screenshot showing the simulation in an early stage.  
+![Early_Sim](./early_sim.png)  
+  
+A screenshot showing the simulation in an early stage.  
+![Late_Sim](./late_sim.png)  
+  
+Rust-Bots, represented by an `I` begin to turn red as the approach the end of their lifetimes, turning into an `X` when they die. Resource nodes, represented by an `o`, turn paler as resources are consumed, turning into a `-` when no more resources are contained in them.  
+
 ## Testing
 This program was tested with a combination of unit tests and manual tests. Much of the functionality of this program is difficult to test with assertions, so the majority of the testing was done manually. A variety of parameters are configurable by editing the source code, one being the time between ticks. By increasing the speed of ticks, long terms observational tests could be completed efficiently.  
   
