@@ -346,7 +346,6 @@ impl Planet {
                     action_list[i].1 = Direction::Undetermined;
                 } else if decision == Intention::Make {
                     action_list[i].0 = Intention::Make;
-                    action_list[i].1 = *clear_directions.choose(&mut rng).unwrap();
                 } else if decision == Intention::Maul {
                     action_list[i].0 = Intention::Maul;
                     action_list[i].1 = *living_neighbors.choose(&mut rng).unwrap();
@@ -373,8 +372,12 @@ impl Planet {
             } else if decision == Intention::Mine {
                 self.mine(i);
             } else if decision == Intention::Make {
-                self.spawn_bot(self.step(action_list[i].1, self.robots[i].coord).1);
-                self.robots[i].contained_resources -= self.cost;
+                let clear_dirs: Vec<Direction> = self.clear_directions(self.robots[i].coord);
+                if !clear_dirs.is_empty() {
+                    action_list[i].1 = *clear_dirs.choose(&mut rng).unwrap();
+                    self.spawn_bot(self.step(action_list[i].1, self.robots[i].coord).1);
+                    self.robots[i].contained_resources -= self.cost;
+                }
             } else if decision == Intention::Maul && action_list[i].1 != Direction::Undetermined {
                 let target_tile =
                     self.coor_to_index(self.step(action_list[i].1, self.robots[i].coord).1);
